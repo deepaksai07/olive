@@ -1,33 +1,46 @@
 import Image from "next/image";
 
 const TrustBadge = () => {
+  const avatars = [
+    "/assets/images/avatars/avatar-1.webp",
+    "/assets/images/avatars/avatar-2.webp",
+    "/assets/images/avatars/avatar-3.webp",
+    "/assets/images/avatars/avatar-4.webp",
+  ];
+
   return (
-    <div className="flex flex-col items-center gap-3">
-      <div className="flex items-center gap-4">
-        <div className="flex -space-x-3">
-          {[
-            "/assets/olive/04.png",
-            "/assets/olive/20.png",
-            "/assets/olive/03.png",
-          ].map((img, i) => (
-            <div key={i} className="relative w-10 h-10 rounded-full border-2 border-olive-light overflow-hidden shadow-sm">
-              <Image 
-                src={img} 
-                alt={`User ${i + 1}`} 
-                fill 
-                className="object-cover"
-              />
-            </div>
-          ))}
-        </div>
-        <div className="text-[15px] font-medium text-gray-500">
-          Trusted by thousands of healthy families
+    <div className="flex items-center justify-center gap-3">
+      {/* Avatar Stack */}
+      <div className="flex -space-x-2.5">
+        {avatars.map((src, i) => (
+          <div
+            key={i}
+            className="relative w-9 h-9 rounded-full border-2 border-[#F5FAF6] overflow-hidden shadow-sm"
+            style={{ zIndex: avatars.length - i }}
+          >
+            <Image
+              src={src}
+              alt={`User ${i + 1}`}
+              fill
+              className="object-cover"
+            />
+          </div>
+        ))}
+        {/* +3K badge */}
+        <div
+          className="relative w-9 h-9 rounded-full border-2 border-[#F5FAF6] bg-[#E5E5E5] flex items-center justify-center shadow-sm"
+          style={{ zIndex: 0 }}
+        >
+          <span className="text-[10px] font-medium text-[#737373]">3k+</span>
         </div>
       </div>
-    </div>
 
+      {/* Text */}
+      <span className="text-[15px] font-medium text-[#555555]">
+        Trusted by thousands of healthy families
+      </span>
+    </div>
   );
 };
-
 
 export default TrustBadge;

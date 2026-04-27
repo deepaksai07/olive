@@ -1,95 +1,82 @@
 "use client";
 
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+
+const phoneScreens = [
+  "/assets/images/phones/screen-1.webp",
+  "/assets/images/phones/screen-2.webp",
+  "/assets/images/phones/screen-3.webp",
+  "/assets/images/phones/screen-4.webp",
+  "/assets/images/phones/screen-5.webp",
+];
 
 const PhoneMockup = () => {
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  // Auto-cycle through screens
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % phoneScreens.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  const getPrevIndex = (offset: number) => {
+    return (activeIndex - offset + phoneScreens.length) % phoneScreens.length;
+  };
+
+  const getNextIndex = (offset: number) => {
+    return (activeIndex + offset) % phoneScreens.length;
+  };
+
   return (
-    <div className="relative mt-24 max-w-5xl mx-auto flex justify-center perspective-[1000px]">
-      {/* Floating Card Left */}
-      <motion.div
-        initial={{ y: 20, opacity: 0 }}
-        animate={{ 
-          y: [0, -15, 0],
-          opacity: 1 
-        }}
-        transition={{ 
-          y: { duration: 4, repeat: Infinity, ease: "easeInOut" },
-          opacity: { duration: 0.8, delay: 0.5 }
-        }}
-        className="absolute left-0 top-[20%] -translate-x-1/4 md:-translate-x-1/2 z-30 hidden sm:block"
-      >
-        <div className="bg-white/90 backdrop-blur-md p-3 rounded-2xl shadow-2xl border border-white/50 rotate-[-5deg]">
-          <div className="relative w-24 h-24 overflow-hidden rounded-xl bg-gray-50">
-            <Image 
-              src="/assets/olive/08.png" 
-              alt="Product Info" 
-              fill
-              className="object-contain p-2"
-            />
-          </div>
+    <div className="relative mt-16 flex items-center justify-center w-full max-w-5xl">
+      {/* Side ghost images - left */}
+      <div className="absolute left-0 md:left-[10%] top-1/2 -translate-y-1/2 flex items-center gap-4 opacity-40 blur-[2px] scale-75 -translate-x-8 hidden lg:flex">
+        <div className="w-[180px] h-[380px] bg-white rounded-[2rem] overflow-hidden relative shadow-lg">
+          <Image src={phoneScreens[getPrevIndex(2)]} alt="" fill className="object-cover" />
         </div>
-      </motion.div>
+        <div className="w-[200px] h-[420px] bg-white rounded-[2rem] overflow-hidden relative shadow-lg transform scale-110">
+          <Image src={phoneScreens[getPrevIndex(1)]} alt="" fill className="object-cover" />
+        </div>
+      </div>
+
+      {/* Side ghost images - right */}
+      <div className="absolute right-0 md:right-[10%] top-1/2 -translate-y-1/2 flex items-center gap-4 opacity-40 blur-[2px] scale-75 translate-x-8 hidden lg:flex">
+        <div className="w-[200px] h-[420px] bg-white rounded-[2rem] overflow-hidden relative shadow-lg transform scale-110">
+          <Image src={phoneScreens[getNextIndex(1)]} alt="" fill className="object-cover" />
+        </div>
+        <div className="w-[180px] h-[380px] bg-white rounded-[2rem] overflow-hidden relative shadow-lg">
+          <Image src={phoneScreens[getNextIndex(2)]} alt="" fill className="object-cover" />
+        </div>
+      </div>
 
       {/* Main Phone Mockup */}
-      <motion.div
-        initial={{ y: 100, opacity: 0, rotateX: 10 }}
-        animate={{ 
-          y: [0, -10, 0],
-          opacity: 1,
-          rotateX: 0
-        }}
-        transition={{ 
-          y: { duration: 6, repeat: Infinity, ease: "easeInOut" },
-          opacity: { duration: 1, ease: "easeOut" },
-          rotateX: { duration: 1 }
-        }}
-        className="relative z-20 w-[260px] sm:w-[320px] md:w-[380px] aspect-[9/18.5] bg-[#111] rounded-[2.5rem] sm:rounded-[3.5rem] p-2 sm:p-3 shadow-[0_50px_100px_-20px_rgba(56,102,65,0.3)]"
-      >
-        <div className="w-full h-full bg-white rounded-[2rem] sm:rounded-[2.8rem] overflow-hidden relative border-[1px] border-white/10">
+      <div className="relative z-20 w-[280px] sm:w-[320px] md:w-[360px]">
+        {/* Phone Frame */}
+        <div className="relative bg-white rounded-[3rem] shadow-[0_30px_80px_-10px_rgba(56,102,65,0.25)] border-4 border-gray-100 overflow-hidden" style={{ aspectRatio: '9/19.5' }}>
           {/* Dynamic Island */}
-          <div className="absolute top-3 sm:top-4 left-1/2 -translate-x-1/2 w-20 sm:w-28 h-5 sm:h-7 bg-black rounded-full z-50"></div>
+          <div className="absolute top-3 left-1/2 -translate-x-1/2 w-[100px] h-[26px] bg-black rounded-full z-50 flex items-center justify-end pr-2">
+            <div className="w-3 h-3 rounded-full bg-[#1F1F1F] border border-gray-700 flex items-center justify-center">
+              <div className="w-1.5 h-1.5 rounded-full bg-gray-600"></div>
+            </div>
+          </div>
 
-          <Image 
-            src="/assets/olive/05.png" 
-            alt="Phone UI" 
-            fill
-            className="object-cover"
-          />
-        </div>
-      </motion.div>
-
-      {/* Floating Card Right */}
-      <motion.div
-        initial={{ y: -20, opacity: 0 }}
-        animate={{ 
-          y: [0, 15, 0],
-          opacity: 1 
-        }}
-        transition={{ 
-          y: { duration: 5, repeat: Infinity, ease: "easeInOut", delay: 0.5 },
-          opacity: { duration: 0.8, delay: 0.7 }
-        }}
-        className="absolute right-0 top-[40%] translate-x-1/4 md:translate-x-1/2 z-30 hidden sm:block"
-      >
-        <div className="bg-white/90 backdrop-blur-md p-3 rounded-2xl shadow-2xl border border-white/50 rotate-[8deg]">
-          <div className="relative w-28 h-28 overflow-hidden rounded-xl bg-gray-50">
-            <Image 
-              src="/assets/olive/09.png" 
-              alt="Healthy Product" 
+          {/* Screen Content */}
+          <div className="absolute inset-0">
+            <Image
+              src={phoneScreens[activeIndex]}
+              alt="Olive App Screen"
               fill
-              className="object-contain p-2"
+              className="object-cover transition-opacity duration-500"
+              key={activeIndex}
             />
           </div>
         </div>
-      </motion.div>
-
-
-      {/* Background Soft Shadow/Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-full bg-olive-green/10 blur-[120px] rounded-full -z-10"></div>
+      </div>
     </div>
   );
 };
-
 
 export default PhoneMockup;

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Ignore asset references for tailwind compiler
+ALL_ASSET_DATA/
+reference_Application_Screenshots/

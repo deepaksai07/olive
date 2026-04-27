@@ -1,22 +1,23 @@
 import type { Metadata } from "next";
-import { Inter, Fraunces } from "next/font/google";
+import { Inter, DM_Sans } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+const dmSans = DM_Sans({
+  variable: "--font-dm-sans",
   subsets: ["latin"],
-  weight: ["400", "700", "900"],
+  weight: ["400", "500", "600", "700", "800"],
 });
-
 
 export const metadata: Metadata = {
-  title: "Olive - The Safest Way to Shop for Groceries",
-  description: "Eliminate harmful ingredients from your family's diet with the Olive app.",
+  title: "Discover Olive: Your family's nutrition ally and powerful food scanner app",
+  description: "Join a supportive community of over 200,000 users, get expert-backed insights, and simplify food choices. Olive's database consists of over 1 million products, 10,000 healthy-fats restaurants, and independently lab-tested foods so you can feed your family with confidence.",
+  keywords: "food scanner, olive app, healthy eating, nutrition, ingredient checker",
 };
 
 export default function RootLayout({
@@ -27,11 +28,9 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${fraunces.variable} antialiased`}
+      className={`${inter.variable} ${dmSans.variable} antialiased`}
     >
       <body>{children}</body>
     </html>
-
   );
 }
-

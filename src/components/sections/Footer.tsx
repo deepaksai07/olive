@@ -1,89 +1,89 @@
 "use client";
 
-import Link from "next/link";
 import Image from "next/image";
-import { Globe, Mail, Share2, Linkedin } from "lucide-react";
+import Link from "next/link";
+import { useState } from "react";
 
 const Footer = () => {
+  const [email, setEmail] = useState("");
+
   return (
-    <footer className="bg-olive-green text-white py-24 px-6 rounded-t-[3rem] -mt-12 relative z-20">
-      <div className="max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-16 mb-20">
-          {/* Logo & About */}
-          <div className="col-span-1 lg:col-span-1">
-            <Image 
-              src="/assets/olive/01.png" 
-              alt="Olive" 
-              width={120} 
-              height={48} 
-              className="h-10 w-auto mb-8 brightness-0 invert"
-            />
-            <p className="text-gray-200/80 leading-relaxed max-w-xs font-medium">
-              The world&apos;s most accurate food scanner app. Helping families eat clean and live healthy since 2024.
-            </p>
+    <footer className="py-12 px-6 bg-white">
+      <div className="max-w-5xl mx-auto">
+        <div className="bg-[#386641] rounded-[2rem] p-10 md:p-12">
+          {/* Top section - 3 columns */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-10 mb-10">
+            {/* Column 1: Explore More */}
+            <div>
+              <h4 className="text-white font-semibold text-base mb-5">Explore More Olive Tools</h4>
+              <ul className="space-y-3">
+                {["Explore Foods", "Allergy Scanner App", "Gluten Free Scanner", "Dairy Free App", "Food Ingredient Checker"].map((item) => (
+                  <li key={item}>
+                    <Link href="#" className="text-white/60 text-sm hover:text-white transition-colors">
+                      {item}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
 
-            <div className="flex gap-4 mt-8">
-              <Link href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
-                <Globe size={20} />
-              </Link>
-              <Link href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
-                <Mail size={20} />
-              </Link>
-              <Link href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-white/20 transition-colors">
-                <Share2 size={20} />
-              </Link>
+            {/* Column 2: About */}
+            <div>
+              <h4 className="text-white font-semibold text-base mb-5">About</h4>
+              <ul className="space-y-3">
+                {["Blog", "Email us", "Contact us"].map((item) => (
+                  <li key={item}>
+                    <Link href="#" className="text-white/60 text-sm hover:text-white transition-colors">
+                      {item}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Column 3: Logo + Newsletter */}
+            <div>
+              {/* Logo */}
+              <div className="mb-4">
+                <Image
+                  src="/assets/olive/01.png"
+                  alt="Olive Logo"
+                  width={120}
+                  height={40}
+                  className="h-10 w-auto brightness-0 invert"
+                />
+              </div>
+              <p className="text-white/60 text-sm mb-5 leading-relaxed">
+                Get the latest lab testing data sent directly to your inbox.
+              </p>
+              {/* Email signup */}
+              <div className="flex gap-2">
+                <input
+                  type="email"
+                  placeholder="Enter Email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="flex-1 bg-white/10 border border-white/20 text-white placeholder-white/40 text-sm px-4 py-2.5 rounded-full outline-none focus:border-white/50 transition-colors"
+                />
+                <button className="bg-white text-[#1F3824] px-5 py-2.5 rounded-full font-medium text-sm hover:bg-gray-100 transition-colors flex-shrink-0">
+                  Subscribe
+                </button>
+              </div>
             </div>
           </div>
 
-
-
-          {/* Links */}
-          <div>
-            <h4 className="text-xl font-bold mb-8">Solutions</h4>
-            <ul className="space-y-4 text-gray-300">
-              <li><Link href="#" className="hover:text-white transition-colors">Barcode Scanner</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Health Scores</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">AI Alternatives</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Expert Blog</Link></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="text-xl font-bold mb-8">Support</h4>
-            <ul className="space-y-4 text-gray-300">
-              <li><Link href="#" className="hover:text-white transition-colors">Help Center</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Terms of Service</Link></li>
-              <li><Link href="#" className="hover:text-white transition-colors">Contact Us</Link></li>
-            </ul>
-          </div>
-
-          {/* App Store Badge */}
-          <div>
-            <h4 className="text-xl font-bold mb-8">Get the App</h4>
-            <div className="space-y-4">
-               <button className="bg-black/40 border border-white/20 px-8 py-3 rounded-xl w-full flex items-center gap-3 hover:bg-black/60 transition-colors">
-                  <div className="text-left">
-                     <div className="text-[10px] opacity-70">Download on the</div>
-                     <div className="text-sm font-bold">App Store</div>
-                  </div>
-               </button>
-               <button className="bg-black/40 border border-white/20 px-8 py-3 rounded-xl w-full flex items-center gap-3 hover:bg-black/60 transition-colors">
-                  <div className="text-left">
-                     <div className="text-[10px] opacity-70">Get it on</div>
-                     <div className="text-sm font-bold">Google Play</div>
-                  </div>
-               </button>
+          {/* Divider */}
+          <div className="border-t border-white/20 pt-6">
+            <div className="flex flex-col md:flex-row items-center justify-between gap-4">
+              <div className="flex flex-wrap gap-5 text-sm text-white/50">
+                {["Terms of Service", "Privacy Policy", "Refund Policy", "Medical Consent", "Sign in"].map((item) => (
+                  <Link key={item} href="#" className="hover:text-white transition-colors">
+                    {item}
+                  </Link>
+                ))}
+              </div>
+              <p className="text-white/50 text-sm">© 2026 Olive Inc.</p>
             </div>
-          </div>
-        </div>
-
-        <div className="pt-12 border-t border-white/10 flex flex-col md:flex-row justify-between items-center gap-6 text-gray-400 text-sm">
-          <p>© 2024 Olive App. All rights reserved.</p>
-          <div className="flex gap-8">
-            <Link href="#" className="hover:text-white transition-colors">Privacy</Link>
-            <Link href="#" className="hover:text-white transition-colors">Terms</Link>
-            <Link href="#" className="hover:text-white transition-colors">Cookies</Link>
           </div>
         </div>
       </div>

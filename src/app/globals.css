@@ -1,30 +1,38 @@
 @import "tailwindcss";
+@source "../";
 
 :root {
-  --background: #f5faf6;
-  --foreground: #171717;
-  --primary: #386641;
-  --deep: #1f3824;
-  --accent-pink: #ff9db4;
+  --background: #F5FAF6;
+  --foreground: #1F3824;
+  --primary: #253612;
+  --deep: #1F3824;
+  --olive-green: #386641;
   --accent-lime: #aeb93e;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-olive-green: var(--primary);
+  --color-olive-green: #386641;
   --color-olive-deep: var(--deep);
-  --color-olive-accent-pink: var(--accent-pink);
+  --color-olive-primary: var(--primary);
   --color-olive-accent-lime: var(--accent-lime);
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
-  --font-serif: var(--font-fraunces), serif;
+  --font-sans: var(--font-dm-sans), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-pall: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-
+.font-pall {
+  font-family: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+}

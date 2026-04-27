@@ -1,86 +1,104 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Image from "next/image";
 import { Check } from "lucide-react";
 
-const plans = [
-  {
-    name: "Basic Plan",
-    price: "$0",
-    period: "/month",
-    description: "Perfect for getting started with healthy eating.",
-    features: ["Barcode scanning", "Safety scores", "Basic ingredient info", "Community access"],
-    cta: "Get Started",
-    popular: false,
-  },
-  {
-    name: "Premium Plan",
-    price: "$9.99",
-    period: "/month",
-    description: "Advanced insights for the ultimate healthy family.",
-    features: ["Everything in Basic", "AI alternatives", "Allergy deep-dives", "Ad-free experience", "Expert consultations"],
-    cta: "Go Premium",
-    popular: true,
-  }
+const monthlyFeatures = [
+  "Unlimited Scans",
+  "Unlimited Database Searches",
+  "Comprehensive Lab-Testing Data",
+];
+
+const yearlyFeatures = [
+  "Everything in monthly plan",
+  "Get 7 months free",
+  "60% Savings",
 ];
 
 const Pricing = () => {
   return (
-    <section className="py-32 px-6 bg-[#fdfcf7] relative overflow-hidden">
-      <div className="max-w-5xl mx-auto">
-        <div className="text-center mb-20">
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-4xl md:text-5xl font-bold mb-6"
-          >
-            Healthy Choices Honest Pricing
-          </motion.h2>
-          <p className="text-gray-500 max-w-xl mx-auto text-lg">
-            Choose the plan that fits your family&apos;s needs. No hidden fees, just pure health data.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
-          {plans.map((plan, index) => (
-            <motion.div 
-              key={index}
-              initial={{ opacity: 0, x: index === 0 ? -30 : 30 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              className={`p-10 rounded-[2.5rem] border ${plan.popular ? 'bg-olive-green text-white border-olive-green shadow-2xl' : 'bg-white text-gray-900 border-gray-100 shadow-xl'}`}
-            >
-              <h3 className="text-xl font-bold mb-4">{plan.name}</h3>
-              <div className="flex items-baseline gap-1 mb-6">
-                <span className="text-5xl font-extrabold">{plan.price}</span>
-                <span className={plan.popular ? 'text-gray-300' : 'text-gray-400'}>{plan.period}</span>
-              </div>
-              <p className={`mb-8 leading-relaxed ${plan.popular ? 'text-gray-300' : 'text-gray-500'}`}>
-                {plan.description}
-              </p>
-              
-              <ul className="space-y-4 mb-10">
-                {plan.features.map((feature, i) => (
-                  <li key={i} className="flex items-center gap-3">
-                    <Check size={18} className={plan.popular ? 'text-white' : 'text-olive-green'} />
-                    <span className={plan.popular ? 'text-gray-200' : 'text-gray-600'}>{feature}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <button className={`w-full py-4 rounded-full font-bold transition-all ${plan.popular ? 'bg-white text-olive-green hover:bg-gray-100' : 'bg-olive-green text-white hover:opacity-90'}`}>
-                {plan.cta}
-              </button>
-            </motion.div>
-          ))}
-        </div>
+    <section className="py-20 px-6 bg-white relative overflow-hidden">
+      {/* Decorative flower watermark */}
+      <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[400px] h-[500px] opacity-[0.07] pointer-events-none">
+        <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg" className="w-full h-full">
+          <ellipse cx="100" cy="40" rx="25" ry="40" fill="#386641" />
+          <ellipse cx="100" cy="40" rx="25" ry="40" fill="#386641" transform="rotate(45 100 100)" />
+          <ellipse cx="100" cy="40" rx="25" ry="40" fill="#386641" transform="rotate(90 100 100)" />
+          <ellipse cx="100" cy="40" rx="25" ry="40" fill="#386641" transform="rotate(135 100 100)" />
+          <ellipse cx="100" cy="40" rx="25" ry="40" fill="#386641" transform="rotate(180 100 100)" />
+          <ellipse cx="100" cy="40" rx="25" ry="40" fill="#386641" transform="rotate(225 100 100)" />
+          <ellipse cx="100" cy="40" rx="25" ry="40" fill="#386641" transform="rotate(270 100 100)" />
+          <ellipse cx="100" cy="40" rx="25" ry="40" fill="#386641" transform="rotate(315 100 100)" />
+          <circle cx="100" cy="100" r="20" fill="#386641" />
+        </svg>
       </div>
 
-      {/* Decorative Background Icon (Olive) */}
-      <div className="absolute -bottom-20 -right-20 w-96 h-96 opacity-[0.03] -z-0 pointer-events-none">
-         {/* Placeholder for a large stylized olive icon */}
-         <div className="w-full h-full border-[60px] border-olive-green rounded-full"></div>
+      <div className="max-w-5xl mx-auto relative">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <h2 className="text-4xl md:text-5xl font-bold text-[#1F3824] leading-tight">
+            Healthy Choices<br />Honest Pricing
+          </h2>
+        </div>
+
+        {/* Pricing Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 relative">
+          {/* Olive mascot positioned above the cards */}
+          <div className="absolute -top-16 left-4 z-10">
+            <Image
+              src="/assets/olive/03.png"
+              alt="Olive mascot"
+              width={72}
+              height={72}
+              className="object-contain"
+            />
+          </div>
+
+          {/* Monthly Plan - Light */}
+          <div className="bg-[#EFF6F1] rounded-3xl p-8 flex flex-col">
+            <p className="text-[#1F3824] font-medium mb-2">Monthly</p>
+            <div className="flex items-baseline gap-1 mb-6">
+              <span className="text-5xl font-bold text-[#1F3824]">$14.99</span>
+              <span className="text-[#1F3824]/50 text-sm">/monthly</span>
+            </div>
+            <ul className="space-y-3 mb-8 flex-1">
+              {monthlyFeatures.map((feature, i) => (
+                <li key={i} className="flex items-center gap-3">
+                  <div className="w-5 h-5 rounded-full bg-[#386641] flex items-center justify-center flex-shrink-0">
+                    <Check size={11} className="text-white" strokeWidth={3} />
+                  </div>
+                  <span className="text-[#1F3824] text-sm font-medium">{feature}</span>
+                </li>
+              ))}
+            </ul>
+            <button className="w-full bg-[#253612] text-white py-4 rounded-full font-medium text-base hover:bg-[#1F3824] transition-colors">
+              Subscribe
+            </button>
+          </div>
+
+          {/* Yearly Plan - Dark */}
+          <div className="bg-[#386641] rounded-3xl p-8 flex flex-col">
+            <p className="text-white/70 font-medium mb-2">Yearly</p>
+            <div className="flex items-baseline gap-2 mb-6">
+              <span className="text-5xl font-bold text-white">$69.99</span>
+              <span className="text-white/40 text-sm line-through">$179.88</span>
+              <span className="text-white/50 text-sm">/yearly</span>
+            </div>
+            <ul className="space-y-3 mb-8 flex-1">
+              {yearlyFeatures.map((feature, i) => (
+                <li key={i} className="flex items-center gap-3">
+                  <div className="w-5 h-5 rounded-full bg-white/20 flex items-center justify-center flex-shrink-0">
+                    <Check size={11} className="text-white" strokeWidth={3} />
+                  </div>
+                  <span className="text-white text-sm font-medium">{feature}</span>
+                </li>
+              ))}
+            </ul>
+            <button className="w-full bg-white text-[#1F3824] py-4 rounded-full font-medium text-base hover:bg-gray-50 transition-colors">
+              Subscribe
+            </button>
+          </div>
+        </div>
       </div>
     </section>
   );

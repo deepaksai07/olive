@@ -4,55 +4,57 @@ import CTAButtons from "@/components/CTAButtons";
 import PhoneMockup from "@/components/PhoneMockup";
 import HowItWorks from "@/components/sections/HowItWorks";
 import HealthBenefits from "@/components/sections/HealthBenefits";
+import Testimonials from "@/components/sections/Testimonials";
 import Comparison from "@/components/sections/Comparison";
 import Pricing from "@/components/sections/Pricing";
 import ImageCTA from "@/components/sections/ImageCTA";
-import FAQ from "@/components/sections/FAQ";
 import FinalCTA from "@/components/sections/FinalCTA";
+import FAQ from "@/components/sections/FAQ";
 import Footer from "@/components/sections/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#fdfcf7] selection:bg-olive-green selection:text-white">
+    <main className="min-h-screen bg-[#F5FAF6]">
       <Navbar />
-      
+
       {/* Hero Section */}
-      <section className="pt-16 pb-20 px-6">
+      <section className="pt-14 pb-0 px-6 bg-[#F5FAF6]">
         <div className="max-w-4xl mx-auto text-center">
-          {/* Trust Section */}
-          <div className="mb-12">
+          {/* Trust Badge */}
+          <div className="mb-8">
             <TrustBadge />
           </div>
 
-          {/* Hero Content */}
-          <h1 className="text-5xl md:text-7xl font-fraunces font-black tracking-tight text-[#171717] mb-8 leading-[1.1]">
-            The Safest Way to <br className="hidden md:block" /> Shop for Groceries
+          {/* Headline */}
+          <h1 className="text-5xl md:text-7xl font-bold text-[#1F3824] mb-6 leading-[1.1] tracking-tight">
+            The Safest Way to<br />Shop for Groceries
           </h1>
 
-          
-          <p className="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto leading-relaxed mb-10">
-            Use the Olive Food Scanner App to Instantly Eliminate <br className="hidden md:block" />
-            Harmful Ingredients from Your Family&apos;s Diet and Get <br className="hidden md:block" />
+          {/* Subtitle */}
+          <p className="text-base md:text-lg text-[#1F3824]/60 max-w-xl mx-auto leading-relaxed">
+            Use the Olive Food Scanner App to Instantly Eliminate<br />
+            Harmful Ingredients from Your Family&apos;s Diet and Get<br />
             Expert-Backed Food Insights
           </p>
 
+          {/* CTA */}
           <CTAButtons />
-          
-          {/* Phone Mockup Section */}
+
+          {/* Phone Mockup */}
           <PhoneMockup />
         </div>
       </section>
 
-      {/* Other Sections */}
+      {/* Sections */}
       <HowItWorks />
       <HealthBenefits />
+      <Testimonials />
       <Comparison />
       <Pricing />
       <ImageCTA />
-      <FAQ />
       <FinalCTA />
+      <FAQ />
       <Footer />
     </main>
   );
 }
-
