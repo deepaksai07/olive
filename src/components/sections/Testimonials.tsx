@@ -6,21 +6,21 @@ const testimonials = [
   {
     quote: "Olive has completely changed the way I shop for my family. I feel confident knowing exactly what's in our food before it ever hits our pantry.",
     name: "Megan L.",
-    avatar: "/assets/olive/20.png",
+    avatar: "/assets/images/avatars/avatar-4.webp",
     rating: 5,
     position: "top-right",
   },
   {
     quote: "After just a week of using Olive, I feel more in control of my family's nutrition than ever before. It's empowering to make informed choices so quickly.",
     name: "Lila M.",
-    avatar: "/assets/olive/21.png",
+    avatar: "/assets/images/avatars/avatar-2.webp",
     rating: 5,
     position: "bottom-left",
   },
   {
     quote: "Meal planning used to be stressful. Now I scan, get recommendations, and feel great about what my kids are eating. It's that easy.",
     name: "Tina B.",
-    avatar: "/assets/olive/04.png",
+    avatar: "/assets/images/avatars/avatar-3.webp",
     rating: 5,
     position: "bottom-right",
   },
@@ -50,7 +50,7 @@ const Testimonials = () => {
             {/* Main Photo */}
             <div className="relative rounded-3xl overflow-hidden w-full aspect-[3/4] max-w-[350px]">
               <Image
-                src="/assets/olive/17.png"
+                src="/assets/olive/real-family-2.avif"
                 alt="Mom with children"
                 fill
                 className="object-cover grayscale"
@@ -59,6 +59,11 @@ const Testimonials = () => {
 
             {/* Bottom-left testimonial card */}
             <div className="absolute bottom-6 left-0 right-16 bg-white rounded-2xl p-5 shadow-lg">
+              <div className="absolute -bottom-4 right-12">
+                <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-md relative">
+                  <Image src={testimonials[1].avatar} alt="Lila" fill className="object-cover" />
+                </div>
+              </div>
               <p className="text-[#1F3824] text-sm leading-relaxed">
                 &ldquo;{testimonials[1].quote}&rdquo;
               </p>
@@ -94,9 +99,11 @@ const Testimonials = () => {
             </div>
 
             {/* Third testimonial card */}
-            <div className="bg-white rounded-2xl p-5 shadow-lg flex gap-4 items-start">
-              <div className="w-10 h-10 rounded-full overflow-hidden flex-shrink-0 relative">
-                <Image src={testimonials[2].avatar} alt="Tina" fill className="object-cover" />
+            <div className="bg-white rounded-2xl p-5 shadow-lg relative ml-6">
+              <div className="absolute -left-5 top-1/2 -translate-y-1/2">
+                <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-white shadow-md relative">
+                  <Image src={testimonials[2].avatar} alt="Tina" fill className="object-cover" />
+                </div>
               </div>
               <div>
                 <p className="text-[#1F3824] text-sm leading-relaxed">
